@@ -24,14 +24,14 @@ func attack(charName, charClass string) string {
 // обратите внимание на "if else" и на "else"
 func defence(charName, charClass string) string {
 	if charClass == "warrior" {
-		return fmt.Sprintf("%s блокировал %d урона.", charName, 10+randint(5, 10))
+		return fmt.Sprintf("%s блокировал %d урона.", charName, randint(15, 20))
 	} else if charClass == "mage" {
-		return fmt.Sprintf("%s блокировал %d урона.", charName, 10+randint(-2, 2))
+		return fmt.Sprintf("%s блокировал %d урона.", charName, randint(8, 12))
 	} else if charClass == "healer" {
-		return fmt.Sprintf("%s блокировал %d урона.", charName, 10+randint(2, 5))
-	} else {
-		return "неизвестный класс персонажа"
+		return fmt.Sprintf("%s блокировал %d урона.", charName, randint(12, 15))
 	}
+	return "неизвестный класс персонажа"
+
 }
 
 // обратите внимание на "if else" и на "else"
@@ -42,9 +42,9 @@ func special(charName, charClass string) string {
 		return fmt.Sprintf("%s применил специальное умение `Атака %d`", charName, 5+40)
 	} else if charClass == "healer" {
 		return fmt.Sprintf("%s применил специальное умение `Защита %d`", charName, 10+30)
-	} else {
-		return "неизвестный класс персонажа"
 	}
+	return "неизвестный класс персонажа"
+
 }
 
 // здесь обратите внимание на имена параметров
@@ -71,20 +71,15 @@ func startTraining(charName, charClass string) string {
 	for cmd != "skip" {
 		fmt.Print("Введи команду: ")
 		fmt.Scanf("%s\n", &cmd)
-
-		if cmd == "attack" {
+		switch cmd {
+		case "attack":
 			fmt.Println(attack(charName, charClass))
-		}
-
-		if cmd == "defence" {
+		case "defence":
 			fmt.Println(defence(charName, charClass))
-		}
-
-		if cmd == "special" {
+		case "special":
 			fmt.Println(special(charName, charClass))
 		}
 	}
-
 	return "тренировка окончена"
 }
 
